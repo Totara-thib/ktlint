@@ -5,7 +5,7 @@ permissions:
 
 on:
   push:
-    branches: ['master']
+    branches: ['master', 'tmp-ci-run']
     paths:
       - '**/*'
       - '!**/*.kt'
