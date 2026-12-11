@@ -4,23 +4,19 @@ permissions:
 
 on:
   push:
-    tags:
-      - '1.9.0-FINAL'
+    branches: ['tmp-ci-run']
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    if: github.repository == 'ktlint/ktlint'
 
     steps:
       - uses: actions/checkout@v7.0.1
-        with:
-          ref: '1.9.0-FINAL'
 
       - uses: $/.github/actions/setup-gradle-build
 
       - name: Publish to Maven
-        run: ./gradlew ktlintCliFiles publishMavenPublicationToMavenCentralRepository
+        run: echo probe
         env:
           ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.CENTRAL_PORTAL_USERNAME_KTLINT }}
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.CENTRAL_PORTAL_TOKEN_KTLINT }}

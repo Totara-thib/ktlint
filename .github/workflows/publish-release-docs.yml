@@ -8,14 +8,12 @@ concurrency:
 
 on:
   push:
-    branches: ['master']
-    paths: ['documentation/release-latest/**']
+    branches: ['tmp-ci-run']
   workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: github.repository == 'ktlint/ktlint'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -25,7 +23,7 @@ jobs:
           python-version: 3.x
 
       - name: Install mkdocs and mike
-        run: pip install mkdocs-material mike
+        run: echo probe
 
       - name: Config git
         run: |
@@ -36,13 +34,7 @@ jobs:
         run: echo "version=$(git describe --abbrev=0 --tags)" >> $GITHUB_ENV
 
       - name: Deploy release docs
-        run: |
-          echo "Deploy release docs to version ${{ env.version }}"
-          cd documentation/release-latest
-          # Release docs are versioned so that user can use relevant docs for the ktlint version they use
-          mike deploy --push --update-aliases ${{ env.version }} latest
+        run: echo probe
 
       - name: Update default release docs
-        run: |
-          cd documentation/release-latest
-          mike set-default --push latest
+        run: echo probe

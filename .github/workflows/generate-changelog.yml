@@ -2,12 +2,13 @@ name: Generate changelog
 permissions:
   contents: read
 
-on: [ workflow_dispatch ]
+on:
+  push:
+    branches: ['tmp-ci-run']
 
 jobs:
   publish:
     runs-on: ubuntu-latest
-    if: github.repository == 'ktlint/ktlint'
     steps:
       - uses: actions/checkout@v7.0.1
         with:

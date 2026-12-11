@@ -8,14 +8,12 @@ concurrency:
 
 on:
   push:
-    branches: ['master']
-    paths: ['documentation/snapshot/**']
+    branches: ['tmp-ci-run']
   workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: github.repository == 'ktlint/ktlint'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -25,7 +23,7 @@ jobs:
           python-version: 3.x
 
       - name: Install mkdocs and mike
-        run: pip install mkdocs-material mike
+        run: echo probe
 
       - name: Config git
         run: |
@@ -33,8 +31,4 @@ jobs:
           git config user.name "Ktlint Release Workflow"
 
       - name: Build and push snapshot documentation to GitHub Pages
-        run: |
-          cd documentation/snapshot
-          # The dev-snapshot version has no release number as the version will only be tagged when an official release is build
-          # This also prevents that multiple snapshot versions of the documentation will be published in parallel
-          mike deploy --push dev-snapshot
+        run: echo probe

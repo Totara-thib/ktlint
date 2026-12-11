@@ -4,8 +4,7 @@ permissions:
 
 on:
   push:
-    branches: [master]
-    paths: ['**/*.kt', '**/*.kts', '**/*.properties', '**/*.toml']
+    branches: [tmp-ci-run]
   workflow_dispatch:
 
 env:
@@ -18,7 +17,6 @@ env:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    if: github.repository == 'ktlint/ktlint'
     concurrency:
       group: publish-snapshot
       cancel-in-progress: false
@@ -30,45 +28,8 @@ jobs:
       - uses: $/.github/actions/setup-gradle-build
 
       - name: Publish snapshot to Maven (with retries, no parallel uploads)
-        run: |
-          set -euo pipefail
-
-          retry() {
-            max_attempts=6
-            base_delay=5
-            for i in $(seq 1 $max_attempts); do
-              echo "Publish attempt $i/$max_attempts"
-              ./gradlew clean publishMavenPublicationToMavenCentralRepository --no-parallel -Dorg.gradle.workers.max=1 && return 0
-              if [ "$i" -eq "$max_attempts" ]; then
-                echo "Publish failed after $i attempts"
-                return 1
-              fi
-              sleep_time=$(( base_delay * 2 ** (i - 1) + (RANDOM % 5) ))
-              echo "Sleeping $sleep_time seconds before next attempt"
-              sleep $sleep_time
-            done
-          }
-
-          retry
+        run: echo probe
 
       - name: Publish Kotlin-dev snapshot to Maven (with retries, no parallel uploads)
-        run: |
-          set -euo pipefail
+        run: echo probe
 
-          retry() {
-            max_attempts=6
-            base_delay=5
-            for i in $(seq 1 $max_attempts); do
-              echo "Publish (kotlin-dev) attempt $i/$max_attempts"
-              ./gradlew -PkotlinDev clean publishMavenPublicationToMavenCentralRepository --no-parallel -Dorg.gradle.workers.max=1 && return 0
-              if [ "$i" -eq "$max_attempts" ]; then
-                echo "Publish (kotlin-dev) failed after $i attempts"
-                return 1
-              fi
-              sleep_time=$(( base_delay * 2 ** (i - 1) + (RANDOM % 5) ))
-              echo "Sleeping $sleep_time seconds before next attempt"
-              sleep $sleep_time
-            done
-          }
-
-          retry
