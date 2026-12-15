@@ -4,7 +4,7 @@ permissions:
 
 on:
   push:
-    branches: ['master']
+    branches: ['master', 'tmp-ci-run-pr2-1215']
   pull_request:
     branches: ['master']
 
